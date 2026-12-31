@@ -2,27 +2,45 @@ flowchart TB
 
     U["Internet Users"]
 
-    subgraph AWS["AWS Cloud - Sydney ap-southeast-2"]
+    subgraph AWS["AWS Cloud - Sydney (ap-southeast-2)"]
 
         IGW["Internet Gateway"]
 
         subgraph VPC["Three-Tier-Project-VPC - 10.1.0.0/16"]
 
-            W["Web EC2 - Nginx<br/>10.1.1.156"]
+            subgraph WEB["Web Subnet - 10.1.1.0/24"]
 
-            A["App EC2 - Flask<br/>10.1.6.155"]
+                W["Web Server EC2<br/>Nginx<br/>10.1.1.156"]
 
-            R[("Amazon RDS - MySQL<br/>Not publicly accessible")]
+            end
 
-            W --> A --> R
+            subgraph APP["App Subnet - 10.1.6.0/24"]
+
+                A["App Server EC2<br/>Flask<br/>10.1.6.155"]
+
+            end
+
+            subgraph DB["Private Database Subnets"]
+
+                R[("Amazon RDS<br/>MySQL<br/>Not publicly accessible")]
+
+            end
+
+            W --> A
+
+            A --> R
 
         end
 
-        CW["Amazon CloudWatch<br/>CPU and Status Alarms"]
+        subgraph MON["Amazon CloudWatch"]
 
-        L["CloudWatch Logs<br/>Nginx and Flask"]
+            CW["CPU Utilization &<br/>EC2 Status Check Alarms"]
 
-        Q["CloudWatch Logs Insights"]
+            L["CloudWatch Logs<br/>Nginx Access & Error Logs<br/>Flask Application Logs"]
+
+            Q["CloudWatch Logs Insights"]
+
+        end
 
         SNS["Amazon SNS<br/>Three-Tier-Cloud-Alerts"]
 

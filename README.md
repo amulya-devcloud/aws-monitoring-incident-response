@@ -7,7 +7,9 @@ A hands-on AWS project implementing infrastructure monitoring, centralized loggi
 This project uses Amazon CloudWatch to monitor EC2 instances, collect application and web server logs, and detect infrastructure issues. Amazon SNS is integrated to deliver email notifications when configured alarms enter the ALARM state.
 
 ## Architecturehttps://github.com/amulya-devcloud/aws-monitoring-incident-response/blob/main/README.md
+[![View AWS Architecture](diagrams/architecture.svg)](diagrams/architecture.svg)
 
+[Click here to view the full architecture diagram](diagrams/architecture.svg)
 ```text
                  Internet Users
                        |

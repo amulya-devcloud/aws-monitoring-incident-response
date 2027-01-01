@@ -10,24 +10,18 @@
 
 <h2>1. Project Overview</h2>
 
-<p>
-
-This project implements an AWS monitoring and incident detection solution
-
-for a three-tier web application. It uses Amazon CloudWatch to monitor
-
-EC2 infrastructure, collect server logs, investigate events, and detect
-
-potential infrastructure issues.
-
+<p align="justify">
+This project focuses on implementing an AWS-based monitoring and incident
+detection solution for a three-tier web application. It uses Amazon
+CloudWatch to monitor EC2 infrastructure, collect application and web
+server logs, and identify potential infrastructure issues.
 </p>
 
-<p>
-
+<p align="justify">
 Amazon SNS is integrated with CloudWatch alarms to deliver email
-
-notifications when configured alarms enter the ALARM state.
-
+notifications when configured alarms enter the ALARM state. The solution
+provides centralized visibility into infrastructure performance and
+supports faster investigation of operational issues.
 </p>
 
 <h2>2. Architecture Diagram</h2>
@@ -232,15 +226,11 @@ notifications when configured alarms enter the ALARM state.
 
 <h2>8. Project Outcome</h2>
 
-<p>
+<p align="justify">
 
-Successfully implemented a centralized monitoring and logging solution
-
-for a three-tier web application using AWS services. This project
-
-demonstrates how infrastructure metrics, server logs, and email alerts
-
-can improve operational visibility and support incident investigation.
+Successfully implemented a centralized monitoring and logging solution for a three-tier web application using AWS services. The project
+demonstrates practical experience in configuring infrastructure alarms, collecting server logs, investigating events using CloudWatch Logs
+Insights, and delivering email notifications through Amazon SNS.
 
 </p>
 

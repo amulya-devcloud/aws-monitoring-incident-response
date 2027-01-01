@@ -48,29 +48,29 @@ notifications when configured alarms enter the ALARM state.
 
 <table>
 
-  <tr>
+<tr>
 
-    <th>Service</th>
+<td><b>Service</b></td>
 
-    <th>Purpose</th>
+<td><b>Purpose</b></td>
 
-  </tr>
+</tr>
 
-  <tr><td>Amazon EC2</td><td>Hosts Web and Application Servers</td></tr>
+<tr><td>Amazon EC2</td><td>Hosts Web and Application Servers</td></tr>
 
-  <tr><td>Amazon CloudWatch</td><td>Infrastructure monitoring and alarms</td></tr>
+<tr><td>Amazon CloudWatch</td><td>Infrastructure monitoring and alarms</td></tr>
 
-  <tr><td>CloudWatch Logs</td><td>Centralized server log collection</td></tr>
+<tr><td>CloudWatch Logs</td><td>Centralized server log collection</td></tr>
 
-  <tr><td>CloudWatch Logs Insights</td><td>Log querying and investigation</td></tr>
+<tr><td>CloudWatch Logs Insights</td><td>Log querying and investigation</td></tr>
 
-  <tr><td>Amazon SNS</td><td>Email alert notifications</td></tr>
+<tr><td>Amazon SNS</td><td>Email alert notifications</td></tr>
 
-  <tr><td>AWS IAM</td><td>Permissions for CloudWatch Agent</td></tr>
+<tr><td>AWS IAM</td><td>Permissions for CloudWatch Agent</td></tr>
 
-  <tr><td>Amazon RDS</td><td>Managed MySQL database</td></tr>
+<tr><td>Amazon RDS</td><td>Managed MySQL database</td></tr>
 
-  <tr><td>Amazon VPC</td><td>Network infrastructure</td></tr>
+<tr><td>Amazon VPC</td><td>Network infrastructure</td></tr>
 
 </table>
 
@@ -96,29 +96,37 @@ notifications when configured alarms enter the ALARM state.
 
 <table>
 
-  <tr>
+<thead>
 
-    <th>Server</th>
+<tr>
 
-    <th>Logs Collected</th>
+<th>Server</th>
 
-  </tr>
+<th>Logs Collected</th>
 
-  <tr>
+</tr>
 
-    <td>Web Server</td>
+</thead>
 
-    <td>Nginx Access Logs and Error Logs</td>
+<tbody>
 
-  </tr>
+<tr>
 
-  <tr>
+<td>Web Server</td>
 
-    <td>Application Server</td>
+<td>Nginx Access Logs and Error Logs</td>
 
-    <td>Flask Application Logs from systemd journald</td>
+</tr>
 
-  </tr>
+<tr>
+
+<td>Application Server</td>
+
+<td>Flask Application Logs from systemd journald</td>
+
+</tr>
+
+</tbody>
 
 </table>
 
@@ -152,81 +160,39 @@ notifications when configured alarms enter the ALARM state.
 
 <table>
 
-  <tr>
+<thead>
 
-    <th>Test Scenario</th>
+<tr>
 
-    <th>Result</th>
+<th>Test Scenario</th>
 
-  </tr>
+<th>Result</th>
 
-  <tr>
+</tr>
 
-    <td>Web Server CPU alarm</td>
+</thead>
 
-    <td>Successfully triggered; email received</td>
+<tbody>
 
-  </tr>
+<tr><td>Web Server CPU alarm</td><td>Successfully triggered; email received</td></tr>
 
-  <tr>
+<tr><td>Web Server status check alarm</td><td>Configured; OK state</td></tr>
 
-    <td>Web Server status check alarm</td>
+<tr><td>App Server CPU alarm</td><td>Configured; OK state</td></tr>
 
-    <td>Configured; OK state</td>
+<tr><td>App Server status check alarm</td><td>Configured; OK state</td></tr>
 
-  </tr>
+<tr><td>Flask application log collection</td><td>Verified</td></tr>
 
-  <tr>
+<tr><td>Nginx access log collection</td><td>Verified</td></tr>
 
-    <td>App Server CPU alarm</td>
+<tr><td>CloudWatch Logs Insights query</td><td>Matching test request found</td></tr>
 
-    <td>Configured; OK state</td>
-
-  </tr>
-
-  <tr>
-
-    <td>App Server status check alarm</td>
-
-    <td>Configured; OK state</td>
-
-  </tr>
-
-  <tr>
-
-    <td>Flask application log collection</td>
-
-    <td>Verified</td>
-
-  </tr>
-
-  <tr>
-
-    <td>Nginx access log collection</td>
-
-    <td>Verified</td>
-
-  </tr>
-
-  <tr>
-
-    <td>CloudWatch Logs Insights query</td>
-
-    <td>Matching test request found</td>
-
-  </tr>
+</tbody>
 
 </table>
 
-<p>
-
-<b>Testing Note:</b> The Web Server CPU alarm notification was tested
-
-using a controlled CPU load test. The App Server CPU alarm and EC2
-
-status check alarms were configured but not separately failure-tested.
-
-</p>
+<p><strong>Testing Note:</strong> The Web Server CPU alarm notification was tested using a controlled CPU load test. The App Server CPU alarm and EC2 status check alarms were configured but not separately failure-tested.</p>
 
 <h2>6. Project Screenshots</h2>
 
